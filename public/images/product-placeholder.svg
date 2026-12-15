@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#f1efeb"/>
+  <path d="M290 365h220l45 255H245l45-255Z" fill="none" stroke="#a8a29e" stroke-width="8"/>
+  <path d="M335 365v-35c0-50 29-85 65-85s65 35 65 85v35" fill="none" stroke="#a8a29e" stroke-width="8"/>
+  <text x="400" y="710" text-anchor="middle" fill="#78716c" font-family="Arial, sans-serif" font-size="28">GRSshop</text>
+</svg>
