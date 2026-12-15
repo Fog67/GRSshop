@@ -1,5 +1,8 @@
 import { PrismaClient } from "@prisma/client";
+import fs from "node:fs";
 import bcrypt from "bcryptjs";
+
+if (fs.existsSync(".env")) process.loadEnvFile(".env");
 
 const db = new PrismaClient();
 
@@ -28,8 +31,8 @@ const sellers = [
 ];
 
 const testAccounts = [
-  ["seed-admin", "admin@grs.test", "Администратор", "Admin123!"],
-  ["seed-user", "user@grs.test", "Тестовый пользователь", "User123!"],
+  ["seed-admin", "admin@grs.test", "Администратор", process.env.SEED_ADMIN_PASSWORD],
+  ["seed-user", "user@grs.test", "Тестовый пользователь", process.env.SEED_USER_PASSWORD],
 ];
 
 const listings = [
@@ -48,6 +51,9 @@ const listings = [
 ];
 
 async function main() {
+  if (testAccounts.some(([, , , password]) => !password)) {
+    throw new Error("Set SEED_ADMIN_PASSWORD and SEED_USER_PASSWORD in .env before seeding");
+  }
   for (const code of ["SELLER", "MODERATOR", "WAREHOUSE_STAFF", "ADMIN"]) {
     await db.role.upsert({ where: { code }, update: {}, create: { code } });
   }
@@ -55,7 +61,7 @@ async function main() {
   for (const [id, email, name, password] of testAccounts) {
     await db.user.upsert({
       where: { id },
-      update: { email, name, passwordHash: await bcrypt.hash(password, 12), isBlocked: false },
+      update: { name },
       create: { id, email, name, passwordHash: await bcrypt.hash(password, 12) },
     });
   }

@@ -1,8 +1,5 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
-import { mkdir, rm } from "node:fs/promises";
-import path from "node:path";
 import { Authenticity, Gender, ItemCondition, Style } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -30,30 +27,37 @@ const listingSchema = z.object({
 
 const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
-async function saveImages(files: File[], directory: string) {
-  await mkdir(directory, { recursive: true });
+async function saveImages(files: File[]) {
   const images = [];
   for (const [index, file] of files.entries()) {
-    const id = randomUUID();
-    const filename = `${id}.jpg`;
-    const thumbnailFilename = `${id}-thumb.jpg`;
-    const input = Buffer.from(await file.arrayBuffer());
-    await sharp(input).rotate().resize({ width: 1600, height: 2000, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88 }).toFile(path.join(directory, filename));
-    await sharp(input).rotate().resize({ width: 640, height: 800, fit: "cover" }).jpeg({ quality: 82 }).toFile(path.join(directory, thumbnailFilename));
-    images.push({ filename, thumbnailFilename, isCover: index === 0, sortOrder: index });
+    const image = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 40_000_000 }).rotate();
+    const format = (await image.metadata()).format;
+    if (!["jpeg", "png", "webp"].includes(format)) throw new Error("Unsupported image");
+    const encode = async (width: number, quality: number) => {
+      const bytes = await image.clone().resize({
+        width, height: width * 1.25, fit: "inside", withoutEnlargement: true,
+      }).webp({ quality }).toBuffer();
+      return "data:image/webp;base64," + bytes.toString("base64");
+    };
+    images.push({
+      url: await encode(1200, 76),
+      thumbnailUrl: await encode(360, 70),
+      isCover: index === 0,
+      sortOrder: index,
+    });
   }
   return images;
 }
 
-export async function createListingAction(_previous: ListingFormState, formData: FormData): Promise<ListingFormState> {
-  const user = await requireUser("/listings/new");
+export async function saveListingAction(listingId: string | null, _previous: ListingFormState, formData: FormData): Promise<ListingFormState> {
+  const user = await requireUser(listingId ? `/listings/${listingId}/edit` : "/listings/new");
   const parsed = listingSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Проверьте поля формы" };
 
   const files = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
-  if (files.length < 1 || files.length > 10) return { error: "Добавьте от 1 до 10 фотографий" };
+  if ((!listingId && !files.length) || files.length > 10) return { error: "Добавьте от 1 до 10 фотографий" };
   if (files.some((file) => !allowedImageTypes.has(file.type))) return { error: "Поддерживаются только JPG, PNG и WebP" };
-  if (files.some((file) => file.size > 10 * 1024 * 1024)) return { error: "Каждая фотография должна быть не больше 10 МБ" };
+  if (files.reduce((sum, file) => sum + file.size, 0) > 4000000) return { error: "Общий размер фото не должен превышать 4 МБ" };
 
   const [brand, category] = await Promise.all([
     db.brand.findFirst({ where: { id: parsed.data.brandId, isActive: true }, select: { id: true } }),
@@ -61,54 +65,52 @@ export async function createListingAction(_previous: ListingFormState, formData:
   ]);
   if (!brand || !category) return { error: "Выбранный бренд или категория недоступны" };
 
-  const uploadId = randomUUID();
-  const directory = path.join(process.cwd(), "uploads", uploadId);
   let savedImages: Awaited<ReturnType<typeof saveImages>>;
   try {
-    savedImages = await saveImages(files, directory);
+    savedImages = await saveImages(files);
   } catch {
-    await rm(directory, { recursive: true, force: true });
     return { error: "Не удалось обработать фотографии. Проверьте файлы и попробуйте ещё раз." };
   }
 
-  let listingId: string;
-  try {
-    const listing = await db.$transaction(async (tx) => {
-      const sellerRole = await tx.role.upsert({ where: { code: "SELLER" }, update: {}, create: { code: "SELLER" } });
-      await tx.userRole.upsert({
-        where: { userId_roleId: { userId: user.id, roleId: sellerRole.id } },
-        update: {},
-        create: { userId: user.id, roleId: sellerRole.id },
-      });
-      await tx.sellerProfile.upsert({
-        where: { userId: user.id },
-        update: {},
-        create: { userId: user.id, shopName: `${user.name ?? "Продавец"} · GRSshop` },
-      });
-      return tx.listing.create({
-        data: {
-          ...parsed.data,
-          sellerId: user.id,
-          status: "PUBLISHED",
-          publishedAt: new Date(),
-          images: {
-            create: savedImages.map((image) => ({
-              url: `/uploads/${uploadId}/${image.filename}`,
-              thumbnailUrl: `/uploads/${uploadId}/${image.thumbnailFilename}`,
-              isCover: image.isCover,
-              sortOrder: image.sortOrder,
-            })),
-          },
-        },
-        select: { id: true },
-      });
+  if (listingId !== null) {
+    const owned = { id: listingId, sellerId: user.id, status: "PUBLISHED" as const };
+    if (!await db.listing.findUnique({ where: owned, select: { id: true } })) {
+      return { error: "Лот недоступен для редактирования" };
+    }
+    await db.listing.update({
+      where: owned,
+      data: {
+        ...parsed.data,
+        images: savedImages.length ? { deleteMany: {}, create: savedImages } : undefined,
+      },
     });
-    listingId = listing.id;
-  } catch (error) {
-    await rm(directory, { recursive: true, force: true });
-    throw error;
+    revalidatePath("/", "layout");
+    redirect(`/listings/${listingId}`);
   }
 
+  const listing = await db.$transaction(async (tx) => {
+    const sellerRole = await tx.role.upsert({ where: { code: "SELLER" }, update: {}, create: { code: "SELLER" } });
+    await tx.userRole.upsert({
+      where: { userId_roleId: { userId: user.id, roleId: sellerRole.id } },
+      update: {},
+      create: { userId: user.id, roleId: sellerRole.id },
+    });
+    await tx.sellerProfile.upsert({
+      where: { userId: user.id },
+      update: {},
+      create: { userId: user.id, shopName: `${user.name ?? "Продавец"} · GRSshop` },
+    });
+    return tx.listing.create({
+      data: {
+        ...parsed.data,
+        sellerId: user.id,
+        status: "PUBLISHED",
+        publishedAt: new Date(),
+        images: { create: savedImages },
+      },
+      select: { id: true },
+    });
+  });
   revalidatePath("/", "layout");
-  redirect(`/listings/${listingId}`);
+  redirect(`/listings/${listing.id}`);
 }

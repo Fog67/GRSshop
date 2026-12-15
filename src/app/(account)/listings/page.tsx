@@ -36,6 +36,7 @@ export default async function AccountListingsPage() {
               <h2 className="mt-1 text-sm font-medium">{listing.title}</h2>
               <p className="mt-1 text-xs text-black/50">{listing.brand.name}</p>
               <p className="mt-2 text-sm font-semibold">{formatPrice(Number(listing.price))}</p>
+              {listing.status === "PUBLISHED" && <Link className="mt-3 inline-block text-sm underline" href={`/listings/${listing.id}/edit`}>Редактировать</Link>}
             </article>
           ))}
         </div>
