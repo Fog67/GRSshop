@@ -1,5 +1,5 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { DealHistory } from "@/components/deal-history";
 
-export default function SalesPage() {
-  return <PagePlaceholder title="Мои продажи" description="Заказы продавца и передача товаров на склад." />;
+export default function Page() {
+  return <DealHistory section="sales" />;
 }

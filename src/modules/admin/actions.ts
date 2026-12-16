@@ -14,12 +14,14 @@ export async function updateListingStatusAction(formData: FormData) {
   if (!parsed.success) return;
 
   await db.$transaction(async (tx) => {
-    await tx.listing.update({
-      where: { id: parsed.data.listingId },
+    const result = await tx.listing.updateMany({
+      where: { id: parsed.data.listingId, status: parsed.data.operation === "publish" ? "WITHDRAWN" : "PUBLISHED" },
       data: parsed.data.operation === "publish"
         ? { status: "PUBLISHED", publishedAt: new Date() }
         : { status: "WITHDRAWN" },
     });
+    if (!result.count) return;
+    await tx.offer.updateMany({ where: { listingId: parsed.data.listingId, status: { in: ["PENDING_SELLER", "COUNTERED"] } }, data: { status: "CANCELLED" } });
     await tx.auditLog.create({
       data: {
         actorId: admin.id,

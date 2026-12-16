@@ -15,7 +15,10 @@ export async function SiteHeader() {
   const session = await auth();
   const user = session?.user;
   const cartCount = user
-    ? await db.cartItem.count({ where: { cart: { userId: user.id }, listing: { status: "PUBLISHED" } } })
+    ? await db.cartItem.count({ where: { cart: { userId: user.id }, listing: { OR: [
+      { status: "PUBLISHED" },
+      { status: "RESERVED", reservations: { some: { buyerId: user.id, status: "ACTIVE", expiresAt: { gt: new Date() } } } },
+    ] } } })
     : 0;
 
   return (
@@ -38,6 +41,10 @@ export async function SiteHeader() {
                 <summary aria-label={`Аккаунт ${user.name}`} className="flex cursor-pointer list-none items-center gap-2 p-1.5"><UserIcon className="size-5" /><span className="hidden max-w-24 truncate text-xs xl:block">{user.name}</span></summary>
                 <div className="absolute right-0 top-full z-50 mt-2 w-52 border border-black/10 bg-white p-2 shadow-xl">
                   <p className="truncate px-3 pb-2 pt-2 text-xs text-black/45">{user.email}</p>
+                  <Link href="/offers" className="block px-3 py-2.5 text-sm hover:bg-black/5">Мои торги</Link>
+                  <Link href="/purchases" className="block px-3 py-2.5 text-sm hover:bg-black/5">Покупки</Link>
+                  <Link href="/sales" className="block px-3 py-2.5 text-sm hover:bg-black/5">Продажи</Link>
+                  <Link href="/reviews" className="block px-3 py-2.5 text-sm hover:bg-black/5">Отзывы</Link>
                   <Link href="/listings" className="block px-3 py-2.5 text-sm hover:bg-black/5">Мои лоты</Link>
                   <Link href="/listings/new" className="block px-3 py-2.5 text-sm hover:bg-black/5">Создать лот</Link>
                   {user.roles.includes("ADMIN") && <Link href="/admin" className="block px-3 py-2.5 text-sm font-semibold hover:bg-black/5">Админ-панель</Link>}

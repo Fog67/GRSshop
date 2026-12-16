@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon, TrashIcon } from "@/components/icons";
+import { DealForm } from "@/components/deal-form";
+import { expireDeals } from "@/modules/offers";
 import { SubmitButton } from "@/components/submit-button";
 import { authenticityLabels, formatPrice, listingStatusLabels } from "@/lib/format";
 import { removeFromCartAction } from "@/modules/cart/actions";
@@ -13,18 +15,31 @@ export const metadata: Metadata = { title: "Корзина" };
 
 export default async function CartPage() {
   const user = await requireUser("/cart");
+  await expireDeals();
   const cart = await db.cart.findUnique({
     where: { userId: user.id },
     include: {
       items: {
         orderBy: { createdAt: "desc" },
-        include: { listing: { include: { brand: true, images: { orderBy: { sortOrder: "asc" }, take: 1 } } } },
+        include: { listing: { include: {
+          reservations: { where: { buyerId: user.id, status: "ACTIVE", expiresAt: { gt: new Date() } }, take: 1 },
+          brand: true, images: { orderBy: { sortOrder: "asc" }, take: 1 } } } },
       },
     },
   });
-  const items = cart?.items ?? [];
-  const availableItems = items.filter(({ listing }) => listing.status === "PUBLISHED");
-  const total = availableItems.reduce((sum, { listing }) => sum + Number(listing.price), 0);
+  const items = (cart?.items ?? []).map(item => {
+    const { listing } = item;
+    const hold = listing.status === "RESERVED" ? listing.reservations[0] : undefined;
+    return {
+      ...item,
+      available: listing.status === "PUBLISHED" || !!hold,
+      price: Number(hold?.price ?? listing.price),
+      reservationId: hold?.id,
+    };
+  });
+  const availableItems = items.filter(item => item.available);
+  const checkout = availableItems.map(({ listingId, price, reservationId }) => ({ listingId, price, reservationId }));
+  const total = checkout.reduce((sum, item) => sum + item.price, 0);
 
   return (
     <main className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
@@ -43,8 +58,7 @@ export default async function CartPage() {
       ) : (
         <div className="grid gap-10 pt-7 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
-            {items.map(({ id, listing }) => {
-              const available = listing.status === "PUBLISHED";
+            {items.map(({ id, listing, price, available, reservationId }) => {
               return (
                 <article key={id} className="grid grid-cols-[96px_1fr] gap-4 border-b border-black/10 py-5 first:pt-0 sm:grid-cols-[128px_1fr_auto] sm:gap-5">
                   <Link href={available ? `/listings/${listing.id}` : "/cart"} className={`relative aspect-[4/5] overflow-hidden bg-[#efede8] ${!available ? "opacity-45" : ""}`}>
@@ -54,14 +68,15 @@ export default async function CartPage() {
                     <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-black/50">{listing.brand.name}</p>
                     <h2 className="mt-1 text-sm font-medium sm:text-base">{available ? <Link href={`/listings/${listing.id}`} className="hover:underline">{listing.title}</Link> : listing.title}</h2>
                     <p className="mt-2 text-xs text-black/50">Размер {listing.size} · {authenticityLabels[listing.authenticity]}</p>
-                    <p className="mt-4 font-semibold sm:hidden">{formatPrice(Number(listing.price))}</p>
+                    <p className="mt-4 font-semibold sm:hidden">{formatPrice(price)}</p>
+                    {reservationId && <p className="mt-2 text-xs text-green-800">Ваша цена по торгу</p>}
                     {!available && <p className="mt-3 text-xs font-medium text-red-800">{listingStatusLabels[listing.status]} — исключён из суммы</p>}
                     <form action={removeFromCartAction} className="mt-4">
                       <input type="hidden" name="itemId" value={id} />
                       <SubmitButton pendingLabel="Удаляем…" className="flex items-center gap-2 text-xs text-black/50 underline underline-offset-4 hover:text-black"><TrashIcon className="size-4" />Удалить</SubmitButton>
                     </form>
                   </div>
-                  <p className="hidden py-1 text-right font-semibold sm:block">{formatPrice(Number(listing.price))}</p>
+                  <p className="hidden py-1 text-right font-semibold sm:block">{formatPrice(price)}</p>
                 </article>
               );
             })}
@@ -73,7 +88,9 @@ export default async function CartPage() {
               <div className="flex justify-between gap-4"><dt className="text-black/55">Стоимость</dt><dd>{formatPrice(total)}</dd></div>
             </dl>
             <div className="mt-5 flex items-baseline justify-between gap-4"><p className="font-semibold">Итого</p><p className="text-xl font-bold">{formatPrice(total)}</p></div>
-            <p className="mt-5 text-xs leading-5 text-black/50">Оплата и оформление заказа будут добавлены на следующем этапе.</p>
+            {checkout.length > 0 ? (
+              <DealForm key={JSON.stringify(checkout)} mode="buy" price={total} items={checkout} />
+            ) : <p className="mt-5 text-sm">Нет доступных товаров для оформления.</p>}
             <Link href="/catalog" className="mt-5 flex items-center justify-between border-t border-black/10 pt-5 text-xs font-semibold uppercase tracking-wide">Продолжить покупки <ArrowIcon className="size-5" /></Link>
           </aside>
         </div>

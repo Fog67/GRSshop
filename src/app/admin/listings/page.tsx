@@ -27,7 +27,7 @@ export default async function AdminListingsPage({ searchParams }: { searchParams
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/45">Каталог и модерация</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/45">Управление каталогом</p>
       <h1 className="mt-2 text-3xl font-semibold uppercase tracking-[-0.04em] sm:text-4xl">Лоты</h1>
       <form className="mt-7 flex flex-col gap-3 border border-black/10 bg-white p-4 sm:flex-row" action="/admin/listings">
         <input type="search" name="q" defaultValue={q} placeholder="Название, бренд или email продавца" aria-label="Поиск лотов" className="min-w-0 flex-1 border border-black/15 px-3 py-2.5 text-sm outline-none focus:border-black" />
@@ -46,11 +46,11 @@ export default async function AdminListingsPage({ searchParams }: { searchParams
               <p className="mt-2 break-all text-xs text-black/45">{listing.seller.name} · {listing.seller.email} · {formatDate(listing.createdAt)}</p>
               {listing.status === "PUBLISHED" && <Link href={`/listings/${listing.id}`} className="mt-2 inline-block text-xs underline underline-offset-4">Открыть на сайте</Link>}
             </div>
-            <form action={updateListingStatusAction} className="md:min-w-40">
+            {["PUBLISHED", "WITHDRAWN"].includes(listing.status) && <form action={updateListingStatusAction} className="md:min-w-40">
               <input type="hidden" name="listingId" value={listing.id} />
               <input type="hidden" name="operation" value={listing.status === "PUBLISHED" ? "withdraw" : "publish"} />
               <SubmitButton pendingLabel="Сохраняем…" className={`w-full px-4 py-3 text-xs font-semibold uppercase tracking-wide ${listing.status === "PUBLISHED" ? "border border-red-900/30 text-red-900" : "bg-black text-white"}`}>{listing.status === "PUBLISHED" ? "Снять с публикации" : "Опубликовать"}</SubmitButton>
-            </form>
+            </form>}
           </article>
         ))}
         {listings.length === 0 && <div className="border border-black/10 bg-white py-16 text-center"><h2 className="font-semibold">Лоты не найдены</h2><p className="mt-2 text-sm text-black/50">Измените запрос или сбросьте фильтр статуса.</p><Link href="/admin/listings" className="mt-4 inline-block text-xs underline">Показать все лоты</Link></div>}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddToCartButton } from "@/components/add-to-cart-button";
+import { LotDeal, LotReviews } from "@/components/lot-deal";
 import { CheckIcon, StarIcon } from "@/components/icons";
 import { ListingGallery } from "@/components/listing-gallery";
 import { authenticityLabels, conditionLabels, formatDate, formatPrice, genderLabels, styleLabels } from "@/lib/format";
@@ -50,7 +50,7 @@ export default async function ListingPage({ params }: Props) {
             <span className={`px-3 py-2 text-xs font-bold uppercase tracking-wide ${listing.authenticity === "ORIGINAL" ? "bg-black text-white" : "border border-black/20 bg-white"}`}>{authenticityLabels[listing.authenticity]}</span>
             <span className="inline-flex bg-[#f2f0ec] px-3 py-2 text-xs text-black/65">{conditionLabels[listing.condition]} · Размер {listing.size}</span>
           </div>
-          <AddToCartButton listingId={listing.id} />
+          <LotDeal id={listing.id} price={Number(listing.price)} sellerId={listing.sellerId} status={listing.status} />
 
           <section className="mt-9 border-t border-black/15 pt-7">
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em]">Описание</h2>
@@ -79,10 +79,7 @@ export default async function ListingPage({ params }: Props) {
             </div>
           </section>
 
-          <div className="mt-6 grid gap-3 text-xs leading-5 text-black/55 sm:grid-cols-2">
-            <p className="border border-black/10 p-4"><strong className="mb-1 block text-black">Проверка платформой</strong>Лот проходит ручную проверку на складе перед отправкой.</p>
-            <p className="border border-black/10 p-4"><strong className="mb-1 block text-black">Единственный экземпляр</strong>Вещь существует в одном размере и количестве.</p>
-          </div>
+          <LotReviews id={listing.id} />
         </div>
       </div>
     </main>

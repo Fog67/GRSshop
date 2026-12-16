@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { expireDeals } from "@/modules/offers";
 import { Prisma } from "@prisma/client";
 import { db } from "@/server/db";
 import type { CatalogPageData, CatalogQuery, ListingCardData } from "./types";
@@ -104,6 +106,7 @@ export async function getCatalogOptions() {
 }
 
 export async function getHomeData() {
+  await expireDeals();
   const [newListings, popularBrands, categories] = await Promise.all([
     db.listing.findMany({
       where: { status: "PUBLISHED" },
@@ -131,9 +134,10 @@ export async function getHomeData() {
   return { newListings: newListings.map(toCard), popularBrands, categories };
 }
 
-export async function getPublishedListing(id: string) {
+export const getPublishedListing = cache(async (id: string) => {
+  await expireDeals();
   return db.listing.findFirst({
-    where: { id, status: "PUBLISHED" },
+    where: { id, status: { in: ["PUBLISHED", "RESERVED", "SOLD"] } },
     include: {
       brand: true,
       category: { include: { parent: true } },
@@ -141,4 +145,4 @@ export async function getPublishedListing(id: string) {
       seller: { select: { name: true, createdAt: true, sellerProfile: true } },
     },
   });
-}
+});

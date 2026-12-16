@@ -1,5 +1,5 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { DealHistory } from "@/components/deal-history";
 
-export default function ReviewsPage() {
-  return <PagePlaceholder title="Отзывы" description="Отзывы после завершённых сделок и рейтинг продавца." />;
+export default function Page() {
+  return <DealHistory section="reviews" />;
 }

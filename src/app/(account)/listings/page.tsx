@@ -29,7 +29,7 @@ export default async function AccountListingsPage() {
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 pt-8 sm:grid-cols-3 lg:grid-cols-4">
           {listings.map((listing) => (
             <article key={listing.id}>
-              <Link href={listing.status === "PUBLISHED" ? `/listings/${listing.id}` : "/listings"} className="relative block aspect-[4/5] overflow-hidden bg-[#efede8]">
+              <Link href={["PUBLISHED","RESERVED","SOLD"].includes(listing.status) ? `/listings/${listing.id}` : "/listings"} className="relative block aspect-[4/5] overflow-hidden bg-[#efede8]">
                 <Image src={listing.images[0]?.thumbnailUrl ?? "/images/product-placeholder.svg"} alt={listing.title} fill sizes="25vw" className="object-cover" />
               </Link>
               <p className="mt-3 text-[10px] font-bold uppercase tracking-wide text-black/50">{listingStatusLabels[listing.status]} · {authenticityLabels[listing.authenticity]}</p>

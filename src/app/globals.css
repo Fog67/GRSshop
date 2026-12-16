@@ -47,19 +47,6 @@ select {
   outline-offset: 3px;
 }
 
-.catalog-filters:not([open]) > .filter-form {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .catalog-filters > .filter-form {
-    display: block;
-  }
-
-  .catalog-filters > summary {
-    display: none;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {

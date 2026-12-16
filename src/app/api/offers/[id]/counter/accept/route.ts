@@ -1,1 +1,5 @@
-export { notImplemented as POST } from "@/server/api/not-implemented";
+import { submit } from "@/modules/offers/http";
+
+export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  return submit(request, "agree", (await context.params).id);
+}

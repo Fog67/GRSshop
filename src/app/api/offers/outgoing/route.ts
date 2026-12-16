@@ -1,1 +1,2 @@
-export { notImplemented as GET } from "@/server/api/not-implemented";
+import { offersResponse } from "@/modules/offers/http";
+export async function GET() { return offersResponse(false); }

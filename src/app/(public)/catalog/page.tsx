@@ -13,7 +13,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Каталог" };
 
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const query = parseCatalogQuery(await searchParams);
+  const params = await searchParams;
+  const query = parseCatalogQuery(params);
+  const resetHref = query.style ? `/catalog?style=${query.style}&filters=open` : "/catalog?filters=open";
   const [data, options] = await Promise.all([getCatalogPage(query), getCatalogOptions()]);
   const title = query.style ? styleLabels[query.style] : query.q ? `Поиск: ${query.q}` : "Каталог";
 
@@ -24,7 +26,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         <h1 className="mt-2 text-3xl font-semibold uppercase tracking-[-0.045em] sm:text-4xl">{title}</h1>
       </div>
       <div className="grid gap-8 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10">
-        <CatalogFilters query={query} options={options} />
+        <CatalogFilters key={JSON.stringify([query, params.filters])} query={query} options={options} resetHref={resetHref} initiallyOpen={params.filters === "open"} />
         <section aria-label="Товары">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-black/15 pb-3">
             <p className="text-xs text-black/50">{data.total} {data.total === 1 ? "товар" : data.total < 5 ? "товара" : "товаров"}</p>
@@ -37,7 +39,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
               </div>
               <CatalogPagination query={query} pageCount={data.pageCount} />
             </>
-          ) : <EmptyCatalog query={query.q} style={query.style} />}
+          ) : <EmptyCatalog query={query.q} resetHref={resetHref} />}
         </section>
       </div>
     </main>

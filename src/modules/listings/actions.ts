@@ -77,13 +77,13 @@ export async function saveListingAction(listingId: string | null, _previous: Lis
     if (!await db.listing.findUnique({ where: owned, select: { id: true } })) {
       return { error: "Лот недоступен для редактирования" };
     }
-    await db.listing.update({
+    await db.$transaction([db.listing.update({
       where: owned,
       data: {
         ...parsed.data,
         images: savedImages.length ? { deleteMany: {}, create: savedImages } : undefined,
       },
-    });
+    }), db.offer.updateMany({ where: { listingId, status: { in: ["PENDING_SELLER", "COUNTERED"] } }, data: { status: "CANCELLED" } })]);
     revalidatePath("/", "layout");
     redirect(`/listings/${listingId}`);
   }

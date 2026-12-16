@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import { authenticityLabels, conditionLabels, genderLabels } from "@/lib/format";
 import type { CatalogQuery } from "@/modules/catalog/types";
 import { ChevronIcon } from "./icons";
@@ -17,27 +17,18 @@ type Options = {
 const selectClass = "mt-2 w-full border border-black/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-black";
 const inputClass = "mt-2 w-full border border-black/15 bg-white px-3 py-2.5 text-sm outline-none placeholder:text-black/35 focus:border-black";
 
-export function CatalogFilters({ query, options }: { query: CatalogQuery; options: Options }) {
-  const detailsRef = useRef<HTMLDetailsElement>(null);
+export function CatalogFilters({ query, options, resetHref, initiallyOpen }: { query: CatalogQuery; options: Options; resetHref: string; initiallyOpen: boolean }) {
   const activeCount = [query.brand, query.category, query.size, query.minPrice, query.maxPrice, query.condition, query.gender, query.authenticity].filter((value) => value !== undefined).length;
 
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
-    const openOnDesktop = () => {
-      if (media.matches && detailsRef.current) detailsRef.current.open = true;
-    };
-    openOnDesktop();
-    media.addEventListener("change", openOnDesktop);
-    return () => media.removeEventListener("change", openOnDesktop);
-  }, []);
+  const [expanded, setExpanded] = useState(initiallyOpen || activeCount > 0);
 
   return (
-    <details ref={detailsRef} className="catalog-filters border-b border-black/15 lg:border-b-0" open={activeCount > 0}>
-      <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-sm font-semibold uppercase tracking-wide lg:hidden">
+    <aside className="border-b border-black/15 lg:border-b-0">
+      <button type="button" aria-controls="catalog-filters" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="flex w-full cursor-pointer list-none items-center justify-between py-4 text-sm font-semibold uppercase tracking-wide lg:hidden">
         <span>Фильтры{activeCount > 0 ? ` · ${activeCount}` : ""}</span>
         <ChevronIcon className="size-5" />
-      </summary>
-      <form action="/catalog" method="get" className="filter-form pb-6 lg:block lg:pb-0">
+      </button>
+      <form action="/catalog" method="get" id="catalog-filters" className={`pb-6 lg:block lg:pb-0 ${expanded ? "block" : "hidden"}`}>
         <div className="mb-6 hidden items-center justify-between border-b border-black/15 pb-4 lg:flex">
           <h2 className="text-sm font-semibold uppercase tracking-wide">Фильтры</h2>
           {activeCount > 0 && <span className="text-xs text-black/45">{activeCount}</span>}
@@ -105,8 +96,8 @@ export function CatalogFilters({ query, options }: { query: CatalogQuery; option
         </label>
 
         <button type="submit" className="mt-7 w-full bg-black px-4 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-black/80">Показать товары</button>
-        <Link href={query.style ? `/catalog?style=${query.style}` : "/catalog"} className="mt-3 block py-2 text-center text-xs text-black/55 underline underline-offset-4 hover:text-black">Сбросить фильтры</Link>
+        <Link href={resetHref} onClick={(event) => event.currentTarget.closest("form")?.reset()} className="mt-3 block py-2 text-center text-xs text-black/55 underline underline-offset-4 hover:text-black">Сбросить фильтры</Link>
       </form>
-    </details>
+    </aside>
   );
 }

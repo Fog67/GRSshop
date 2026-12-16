@@ -1,0 +1,362 @@
+[
+  {
+    "id": "demo-erd-10403002384658",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/pioneer-painkiller-bag-black-11-0890",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/11-0890-A.png?v=1787094675",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/11-0890-B.png?v=1787094675"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "ORIGINAL",
+    "title": "Клатч Pioneer Painkiller",
+    "category": "bags",
+    "size": "ONE SIZE",
+    "color": "Чёрный",
+    "material": "Телячья кожа",
+    "price": 164000,
+    "description": "Жёсткая форма, короткая кожаная ручка и металлический замок сверху. На лицевой стороне — небольшая эмалевая эмблема.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10403002351890",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/tassel-officer-boots-black-11-0889",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/11-0889-A.png?v=1787094578",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/11-0889-B.png?v=1787094578"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "ORIGINAL",
+    "title": "Ботфорты Tassel Officer",
+    "category": "boots",
+    "size": "38",
+    "color": "Чёрный",
+    "material": "Телячья кожа",
+    "price": 228000,
+    "description": "Высокие сапоги с фигурным каблуком. На подъёме расположены кисточки, а ремешок у щиколотки украшен пряжкой в виде розы.",
+    "gender": "WOMEN"
+  },
+  {
+    "id": "demo-erd-10402995110162",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/classic-turtleneck-holiday-exclusive-dark-grey-08-0407",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/turtleneckgrey.png?v=1795564390",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/page36.jpg?v=1796369855"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "ORIGINAL",
+    "title": "Водолазка Classic Turtleneck",
+    "category": "knitwear",
+    "size": "M",
+    "color": "Тёмно-серый",
+    "material": "Кашемир",
+    "price": 89500,
+    "description": "Мягкая водолазка с высокой горловиной. Ворот, низ и манжеты связаны резинкой. Слева на груди вышита небольшая монограмма.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10402993373458",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/corduroy-patch-soso-trousers-black-charcoal-06-0434",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/06-0434-A.png?v=1786747134",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/06-0434-B.png?v=1786747134"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "ORIGINAL",
+    "title": "Вельветовые брюки Corduroy Patch Soso",
+    "category": "pants",
+    "size": "32",
+    "color": "Графитовый",
+    "material": "Хлопковый вельвет",
+    "price": 126000,
+    "description": "Прямые брюки из японского вельвета. На коленях и бёдрах контрастные заплаты, по всей длине заметны потёртости и декоративная штопка.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10402991112466",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/walther-shearling-coat-grey-burgundy-03-0738",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/03-0738-A.png?v=1786664425",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/03-0738-B.png?v=1786664425"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "ORIGINAL",
+    "title": "Дублёнка Walther Shearling",
+    "category": "coats",
+    "size": "L",
+    "color": "Серый / бордовый",
+    "material": "Овчина, шерсть",
+    "price": 395000,
+    "description": "Удлинённая дублёнка с шерстяным воротником и широкими лацканами. Спереди металлические застёжки, на манжетах роговые пуговицы.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10402992062738",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/parka-with-striped-lining-holiday-exclusive-black-03-0763",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/03-0763-A.png?v=1796255943",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/page34.jpg?v=1796369818"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "REPLICA",
+    "title": "Парка с полосатой подкладкой",
+    "category": "jackets",
+    "size": "M",
+    "color": "Чёрный",
+    "material": "Хлопок, нейлон, лён",
+    "price": 19800,
+    "description": "Парка с капюшоном, полосатой льняной подкладкой и сборкой на спине. Сверху расположены косые карманы для рук, ниже — накладные с клапанами.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10402989932818",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/thrashed-thermal-lined-zip-hoodie-washed-black-02-0648",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/02-0648-A.png?v=1786654167",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/02-0648-B.png?v=1786654167"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "REPLICA",
+    "title": "Зип-худи Thrashed Thermal",
+    "category": "knitwear",
+    "size": "L",
+    "color": "Выстиранный чёрный",
+    "material": "Хлопковый трикотаж",
+    "price": 12900,
+    "description": "Свободное худи со спущенным плечом и принтом на груди. Капюшон и корпус утеплены фактурной подкладкой. Края обработаны с эффектом износа.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10402989015314",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/classic-logo-ringer-t-shirt-purple-black-01-1116",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/01-1116-A.png?v=1786651501",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/01-1116-B.png?v=1786651501"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "REPLICA",
+    "title": "Футболка Classic Logo Ringer",
+    "category": "tshirts",
+    "size": "S",
+    "color": "Фиолетовый / чёрный",
+    "material": "Хлопок",
+    "price": 6900,
+    "description": "Футболка свободного кроя с чёрной окантовкой горловины и графикой спереди. Тонкий трикотаж с эффектом выцветания.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10402993635602",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/prison-trousers-holiday-exclusive-black-blue-stripe-06-0440",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/06-0440-A.png?v=1796255780",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/page25.jpg?v=1796369650"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "REPLICA",
+    "title": "Брюки Prison Trousers",
+    "category": "pants",
+    "size": "48",
+    "color": "Чёрный / синий",
+    "material": "Лён, вискоза",
+    "price": 14900,
+    "description": "Полосатые льняные брюки со складками у пояса и отворотами внизу. Сзади — прорезной карман и V-образный вырез на поясе.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-erd-10416837394706",
+    "source": "https://checkout.enfantsrichesdeprimes.com/products/wreath-cross-ring-holiday-exclusive-antique-silver-ruby-12-0456",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/12-0456-A.png?v=1795221950",
+      "https://cdn.shopify.com/s/files/1/0729/7482/7794/files/12-0456-B.png?v=1795221950"
+    ],
+    "brand": "enfants-riches-deprimes",
+    "authenticity": "REPLICA",
+    "title": "Кольцо Wreath Cross",
+    "category": "jewelry",
+    "size": "8 US",
+    "color": "Серебристый / красный",
+    "material": "Металл, декоративные вставки",
+    "price": 4900,
+    "description": "В центре композиции — крест с красными вставками в обрамлении лаврового венка. На шинке повторяется монограмма марки.",
+    "gender": "UNISEX"
+  },
+  {
+    "id": "demo-ro-8541084287045",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-geth-cargo-pants-1",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/yhuvl7dtw1nr2jk5xmsb.jpg?v=1797399748",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/zdvaagvc6cxbp6zhtdf5.jpg?v=1797399748"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "ORIGINAL",
+    "title": "Брюки Geth Cargo",
+    "category": "pants",
+    "size": "32",
+    "color": "Чёрный",
+    "material": "97% хлопок, 3% эластан",
+    "price": 98000,
+    "description": "Прямые карго с объёмными карманами на бёдрах. Плотный пояс со шлёвками, застёжка на пуговицы и серебристая фурнитура.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8541083598917",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-vintage-sneakers-8",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/ua3pe8uftocguc6z85tm.jpg?v=1797399736",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/lhe8zbp9xnjxnwetonsl.jpg?v=1797399736"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "ORIGINAL",
+    "title": "Кеды Vintage Sneakers",
+    "category": "sneakers",
+    "size": "43",
+    "color": "Чёрный / молочный",
+    "material": "Телячья кожа, резина",
+    "price": 79000,
+    "description": "Низкие кожаные кеды с контрастной боковой вставкой. Плоские шнурки и светлая строчка перекликаются с толстой резиновой подошвой.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8296737538117",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-wide-bela-pants-10",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/rvvitcekptesgoqkgnei.jpg?v=1789982757",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/rsaynj7skxjez6qlptjj.jpg?v=1789982757"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "ORIGINAL",
+    "title": "Широкие брюки Wide Bela",
+    "category": "pants",
+    "size": "50",
+    "color": "Пыльно-серый",
+    "material": "Ткань",
+    "price": 119000,
+    "description": "Брюки полной длины с широкими прямыми штанинами. Посадка регулируется шнурком на эластичном поясе. На бёдрах контрастные вставки.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8288504086597",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-poiret-coat",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/hljwn6hq62lgm4iysbpn.jpg?v=1789536947",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/mwh3zq5cyrtt10wv8pc3.jpg?v=1789536947"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "ORIGINAL",
+    "title": "Пальто Poiret",
+    "category": "coats",
+    "size": "48",
+    "color": "Чёрный",
+    "material": "63% альпака, 31% шерсть, 6% нейлон",
+    "price": 248000,
+    "description": "Длинное пальто свободного силуэта со спущенной линией плеча. Широкие лацканы сходятся у единственной пуговицы. Карманы расположены по бокам.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8239074639941",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-secchia-flight",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/wharxlvldw0nifzoqlcq.png?v=1787134732",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/zxpf4q0iojldldxt5ln2.png?v=1787134732"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "ORIGINAL",
+    "title": "Бомбер Secchia Flight",
+    "category": "jackets",
+    "size": "48",
+    "color": "Синий меланж",
+    "material": "Кожа",
+    "price": 179000,
+    "description": "Бомбер с ворсистой поверхностью и косыми прорезными карманами. Воротник, манжеты и нижний край выполнены из трикотажа в рубчик.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8239069036613",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-short-level-t-shirt-5",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/omzstwzzt8qs0ahs7lju.png?v=1787133450",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/wtd4ioz3swhgkvwslsxl.png?v=1787133450"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "REPLICA",
+    "title": "Футболка Short Level",
+    "category": "tshirts",
+    "size": "M",
+    "color": "Тёмный жемчуг",
+    "material": "Шерсть, шёлк",
+    "price": 6500,
+    "description": "Футболка с круглым вырезом и короткими рукавами. На меланжевой ткани выделяется характерная линия плечевого шва.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8239069003845",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-windbreaker-1",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/ezm8fifptfion9tdiosi.png?v=1787133442",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/zffbvvzqfqovmhstbiql.png?v=1787133442"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "REPLICA",
+    "title": "Ветровка Windbreaker",
+    "category": "jackets",
+    "size": "L",
+    "color": "Натуральный бежевый",
+    "material": "Шерсть",
+    "price": 18500,
+    "description": "Куртка на молнии с регулируемым капюшоном. Изогнутый шов проходит поперёк груди, низ и манжеты собраны на резинку.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8239068479557",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-ricks-jumbo-short-sleeve-t-shirt",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/w2oeucy7rf6dwkjokddi.png?v=1787133344",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/ylrq9ryaccxcvxhfndqy.png?v=1787133344"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "REPLICA",
+    "title": "Футболка Rick’s Jumbo",
+    "category": "tshirts",
+    "size": "XL",
+    "color": "Тёмный тауп",
+    "material": "Трикотаж",
+    "price": 7400,
+    "description": "Объёмная футболка с сильно спущенными плечами. Широкий корпус, круглая горловина и удлинённые короткие рукава.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8209645109317",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-sneakers-5",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/xbyn4gwy8bztcfvzjcpk.png?v=1786093518",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/booubavyh9xawwvlnz8x.png?v=1786093518"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "REPLICA",
+    "title": "Высокие кеды Grease / Milk",
+    "category": "sneakers",
+    "size": "42",
+    "color": "Серо-коричневый / молочный",
+    "material": "Кожа, резина",
+    "price": 16900,
+    "description": "Высокие кеды с мягким удлинённым язычком. Молочный мысок переходит в массивную подошву, длинные шнурки оборачиваются вокруг щиколотки.",
+    "gender": "MEN"
+  },
+  {
+    "id": "demo-ro-8209644978245",
+    "source": "https://ateliernewyork.com/products/rick-owens-men-lace-up-bogun",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/abrghbwjzcd9rfiq0jvc.png?v=1786093488",
+      "https://cdn.shopify.com/s/files/1/0015/6611/3861/files/ddju9qx1zikehswaaqpl.png?v=1786093488"
+    ],
+    "brand": "rick-owens",
+    "authenticity": "REPLICA",
+    "title": "Ботинки Lace Up Bogun",
+    "category": "boots",
+    "size": "44",
+    "color": "Чёрный",
+    "material": "Кожа",
+    "price": 21900,
+    "description": "Ботинки на высокой рельефной платформе с округлым носком. Длинные шнурки продеваются через серебристые люверсы и завязываются сзади.",
+    "gender": "MEN"
+  }
+]
